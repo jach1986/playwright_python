@@ -3,16 +3,6 @@ import re
 from playwright.sync_api import Page, expect
 
 
-# def login_as(page: Page, credentials: tuple[str, str]) -> None:
-#     username, password = credentials
-#     page.goto("/")
-#     page.get_by_placeholder("Username").fill(username)
-#     page.get_by_placeholder("Password").fill(password)
-#     page.get_by_role("button", name="Login").click()
-#     expect(page).to_have_url(re.compile(r".*/inventory\.html"))
-#     expect(page.get_by_text("Products")).to_be_visible()
-
-
 def test_products_sort_low_to_hihg_using_list(logged_in_page: Page) -> None:    
 
     logged_in_page.get_by_role("combobox", name="Sort products").select_option("lohi")
