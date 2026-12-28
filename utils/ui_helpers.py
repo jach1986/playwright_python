@@ -1,4 +1,5 @@
 from typing import Any
+import functools
 
 from playwright.sync_api import Locator, Page, expect
 
@@ -23,7 +24,33 @@ def add_items_to_cart(page: Page, *item_names: str, verify_badge: bool = True) -
     if verify_badge:
         expect(page.get_by_test_id("shopping-cart-badge")).to_have_text(str(len(added)))    
 
-    return added  
+    return added
+
+def add_items_to_cart_decorator(*item_names: str, verify_badge: bool = True):
+    """Add any number of SauceDemo products to the cart using *args."""
+    if not item_names:
+        raise ValueError("Provide at least one product name to add to the cart.")
+
+    def decorator(test_func):
+        """Receives the function to decor."""
+
+        @functools.wraps(test_func)
+        def wrapper(log_page_storage, *args, **kwargs):
+            """Adds products and then runs the test"""
+            added = []
+            for name in item_names:
+                card = log_page_storage.get_by_test_id("inventory-item").filter(has_text=name)
+                card.get_by_role("button", name="Add to cart").click()
+                added.append(name)
+            
+            if verify_badge:
+                expect(log_page_storage.get_by_test_id("shopping-cart-badge")).to_have_text(str(len(added)))
+            return test_func(log_page_storage, *args, **kwargs) 
+        return wrapper
+    return decorator   
+                  
+
+
 
 
 def build_checkout_user(**overrides: str) -> dict[str, str]:
