@@ -1,0 +1,26 @@
+[
+  {
+    "id": "usuario-vacio",
+    "username": "",
+    "password": "secret_sauce",
+    "expected_error": "Username is required"
+  },
+  {
+    "id": "password-vacio",
+    "username": "standard_user",
+    "password": "",
+    "expected_error": "Password is required"
+  },
+  {
+    "id": "usuario-bloqueado",
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "expected_error": "Sorry, this user has been locked out."
+  },
+  {
+    "id": "password-incorrecto",
+    "username": "standard_user",
+    "password": "clave_mala",
+    "expected_error": "Username and password do not match"
+  }
+]

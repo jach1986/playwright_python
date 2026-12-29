@@ -1,11 +1,5 @@
-import re
 
-from playwright.sync_api import Page, expect
-
-
-
-
-
+from playwright.sync_api import Page
 
 
 def test_products_sort_low_to_hihg_using_list(log_page_storage: Page) -> None:    

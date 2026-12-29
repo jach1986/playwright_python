@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
 
 from utils.data_loader import stream_products_csv
 
